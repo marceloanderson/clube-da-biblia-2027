@@ -38,7 +38,7 @@ export function ReadingHub() {
   useEffect(() => {
     setDayDraft(String(selected));
   }, [selected]);
-  const share = `https://wa.me/?text=${encodeURIComponent(`Estou no Dia ${day.day} do Plano Bíblico 2027! Hoje a leitura é ${day.reference}. Vamos caminhar juntos? ${typeof window === "undefined" ? "" : window.location.origin}`)}`;
+  const share = `https://wa.me/?text=${encodeURIComponent(`Estou no Dia ${day.day} do Clube da Bíblia 2027! Hoje a leitura é ${day.reference}. Vamos ler juntos? ${typeof window === "undefined" ? "" : window.location.origin}`)}`;
   return (
     <section id="plano" className="section-band scroll-mt-24 py-24">
       <div className="mx-auto max-w-6xl px-5">
@@ -52,14 +52,14 @@ export function ReadingHub() {
           </div>
           <span className="status-tag">
             <span className="size-1.5 rounded-full bg-primary" />
-            {isPreview || !hydrated ? "PREVIEW INTERATIVO · 2027" : "JORNADA EM ANDAMENTO"}
+            {isPreview || !hydrated ? "PREVIEW INTERATIVO · 2027" : "LEITURA EM ANDAMENTO"}
           </span>
         </div>
         <div id="hoje" className="hub-shell mt-10 scroll-mt-28">
           <div className="grid gap-0 lg:grid-cols-[280px_minmax(0,1fr)]">
             <aside className="hub-sidebar p-6">
               <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">Sua jornada</span>
+                <span className="text-muted-foreground">Seu progresso</span>
                 <BookOpen className="size-4 text-primary" />
               </div>
               <p className="mt-4 text-3xl font-medium tabular-nums">

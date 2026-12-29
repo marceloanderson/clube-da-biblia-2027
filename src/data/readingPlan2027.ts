@@ -731,7 +731,7 @@ export function getAct(id: ActId): BiblicalAct {
   return act;
 }
 
-/** Dia da jornada para uma data; null antes de 2027, 365 depois. */
+/** Dia do plano para uma data; null antes de 2027, 365 depois. */
 export function journeyDayFor(now: Date): number | null {
   const y = now.getFullYear();
   if (y < 2027) return null;

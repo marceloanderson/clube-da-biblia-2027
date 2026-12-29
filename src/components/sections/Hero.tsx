@@ -30,7 +30,7 @@ export function Hero() {
             <span className="size-2 shrink-0 rounded-full bg-accent animate-pulse" /> INÍCIO EM 1º
             DE JANEIRO · GRUPO ABERTO
           </div>
-          <p className="mt-8 text-sm text-primary">JORNADA BÍBLICA 2027</p>
+          <p className="mt-8 text-sm text-primary">CLUBE DA BÍBLIA 2027</p>
           <h1 className="hero-title mt-3">
             A Bíblia toda.
             <br />
@@ -67,7 +67,7 @@ export function Hero() {
                 <div className="flex items-center gap-2">
                   <span className="size-2 shrink-0 rounded-full bg-primary" />
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">
-                    {!hydrated || isPreview ? "Sua primeira leitura" : "Hoje na jornada"}
+                    {!hydrated || isPreview ? "Sua primeira leitura" : "Hoje no clube"}
                   </p>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-4">
@@ -120,7 +120,7 @@ export function Hero() {
                 <span className="grid size-6 place-items-center rounded-full bg-primary/20 text-primary">
                   <ArrowDown className="size-3.5" />
                 </span>
-                <span>Uma jornada. Três fases. Um propósito.</span>
+                <span>Uma caminhada. Três fases. Um propósito.</span>
               </a>
             </Button>
           </div>

@@ -1,4 +1,4 @@
-# Jornada Bíblica 2027
+# Clube da Bíblia 2027
 - [x] Gerar 365 leituras e regras de progresso local.
 - [x] Concluir página, painel interativo e seções.
 - [x] Verificar testes e experiência em computador e celular.

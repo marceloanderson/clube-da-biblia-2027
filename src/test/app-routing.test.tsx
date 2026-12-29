@@ -31,25 +31,34 @@ describe("App routing", () => {
     const meta = head?.meta ?? [];
 
     const ogImage = meta.find((m) => "property" in m && m.property === "og:image") as
-      { property: string; content: string } | undefined;
+      | { property: string; content: string }
+      | undefined;
     expect(ogImage).toBeDefined();
-    expect(ogImage?.content).toBe("https://jornada-biblica-2027.vercel.app/share-image.jpg");
+    expect(ogImage?.content).toBe(
+      "https://clube-da-biblia-2027.vercel.app/clube-da-biblia-og-image-1.jpg",
+    );
 
     const ogUrl = meta.find((m) => "property" in m && m.property === "og:url") as
-      { property: string; content: string } | undefined;
+      | { property: string; content: string }
+      | undefined;
     expect(ogUrl).toBeDefined();
-    expect(ogUrl?.content).toBe("https://jornada-biblica-2027.vercel.app");
+    expect(ogUrl?.content).toBe("https://clube-da-biblia-2027.vercel.app");
 
     const ogWidth = meta.find((m) => "property" in m && m.property === "og:image:width") as
-      { property: string; content: string } | undefined;
+      | { property: string; content: string }
+      | undefined;
     expect(ogWidth?.content).toBe("1254");
 
     const ogHeight = meta.find((m) => "property" in m && m.property === "og:image:height") as
-      { property: string; content: string } | undefined;
+      | { property: string; content: string }
+      | undefined;
     expect(ogHeight?.content).toBe("1254");
 
     const twitterImage = meta.find((m) => "name" in m && m.name === "twitter:image") as
-      { name: string; content: string } | undefined;
-    expect(twitterImage?.content).toBe("https://jornada-biblica-2027.vercel.app/share-image.jpg");
+      | { name: string; content: string }
+      | undefined;
+    expect(twitterImage?.content).toBe(
+      "https://clube-da-biblia-2027.vercel.app/clube-da-biblia-og-image-1.jpg",
+    );
   });
 });

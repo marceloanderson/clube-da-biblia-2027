@@ -15,7 +15,7 @@ const FAQ = [
   ],
   [
     "O grupo é gratuito?",
-    "A proposta da Jornada é uma comunidade gratuita de leitura e encorajamento. Você só precisa da sua Bíblia e do desejo de caminhar com a gente.",
+    "A proposta do Clube é uma comunidade gratuita de leitura e encorajamento. Você só precisa da sua Bíblia e do desejo de caminhar com a gente.",
   ],
   [
     "Quanto tempo por dia preciso?",

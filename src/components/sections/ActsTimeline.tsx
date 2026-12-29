@@ -25,8 +25,8 @@ export function ActsTimeline() {
           </RevealItem>
           <RevealItem>
             <p className="mt-4 text-muted-foreground">
-              A maioria dos planos começa em Gênesis e perde leitores em março. A Jornada foi
-              desenhada em 3 fases para manter você em movimento o ano inteiro.
+              A maioria dos planos começa em Gênesis e perde leitores em março. O Clube da Bíblia foi
+              desenhado em 3 fases para manter você em movimento o ano inteiro.
             </p>
           </RevealItem>
         </Reveal>

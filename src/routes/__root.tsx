@@ -83,17 +83,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jornada Bíblica 2027" },
+      { title: "Clube da Bíblia 2027 — Lendo a Bíblia Juntos em Um Ano" },
       {
         name: "description",
-        content: "A Bíblia toda em um ano. Uma leitura por dia e uma comunidade ao seu lado.",
+        content: "365 dias no seu ritmo, com lembrete diário às 5h e grupo gratuito no WhatsApp.",
       },
 
-      { property: "og:site_name", content: "Jornada Bíblica 2027" },
-      { property: "og:title", content: "Jornada Bíblica 2027" },
+      { property: "og:site_name", content: "Clube da Bíblia 2027" },
+      { property: "og:title", content: "Clube da Bíblia 2027 — Lendo a Bíblia Juntos em Um Ano" },
       {
         property: "og:description",
-        content: "A Bíblia toda em um ano. Uma leitura por dia e uma comunidade ao seu lado.",
+        content: "365 dias no seu ritmo, com lembrete diário às 5h e grupo gratuito no WhatsApp.",
       },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },

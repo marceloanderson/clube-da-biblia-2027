@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import shareImageAsset from "@/assets/share-image.jpg";
+import shareImageAsset from "@/assets/clube-da-biblia-og-image-1.jpg";
 import { siteConfig } from "@/config/siteConfig";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
@@ -10,12 +10,12 @@ import { Host } from "@/components/sections/Host";
 import { Faq } from "@/components/sections/Faq";
 import { Footer } from "@/components/sections/Footer";
 
-const title = "Jornada Bíblica 2027 — A Bíblia Toda em Um Ano";
+const title = "Clube da Bíblia 2027 — Lendo a Bíblia Juntos em Um Ano";
 const description =
-  "Leia os 1.189 capítulos da Bíblia em 365 dias. Explore o plano em três fases, acompanhe seu progresso e caminhe com a comunidade no WhatsApp.";
+  "365 dias no seu ritmo, com lembrete diário às 5h e grupo gratuito no WhatsApp.";
 
 const baseUrl = siteConfig.url.replace(/\/$/, "");
-const ogImageUrl = baseUrl ? `${baseUrl}/share-image.jpg` : shareImageAsset;
+const ogImageUrl = baseUrl ? `${baseUrl}/clube-da-biblia-og-image-1.jpg` : shareImageAsset;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/")({
       { property: "og:image:height", content: "1254" },
       {
         property: "og:image:alt",
-        content: "Jornada Bíblica 2027 — Leitura Bíblica em 1 Ano — Salmos 119:105",
+        content: "Clube da Bíblia 2027 — Lendo a Bíblia Juntos em Um Ano — Salmos 119:105",
       },
 
       // Twitter / X Card
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: ogImageUrl },
       {
         name: "twitter:image:alt",
-        content: "Jornada Bíblica 2027 — Leitura Bíblica em 1 Ano — Salmos 119:105",
+        content: "Clube da Bíblia 2027 — Lendo a Bíblia Juntos em Um Ano — Salmos 119:105",
       },
     ],
   }),

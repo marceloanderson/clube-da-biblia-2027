@@ -9,7 +9,7 @@ export function Host() {
           {siteConfig.host.photoUrl ? (
             <img
               src={siteConfig.host.photoUrl}
-              alt={siteConfig.host.name || "Idealizadora da Jornada Bíblica"}
+              alt={siteConfig.host.name || "Idealizadora do Clube da Bíblia"}
               loading="lazy"
               width={840}
               height={1080}
@@ -23,19 +23,19 @@ export function Host() {
                 <br />
                 Muitas vidas.
               </span>
-              <span className="text-xs text-muted-foreground">Idealizadora da Jornada</span>
+              <span className="text-xs text-muted-foreground">Idealizadora do Clube</span>
             </div>
           )}
         </div>
         <div>
-          <p className="eyebrow">O CORAÇÃO POR TRÁS DA JORNADA</p>
+          <p className="eyebrow">O CORAÇÃO POR TRÁS DO CLUBE</p>
           <h2 className="section-title mt-3">
             Um convite para
             <br />
             não caminhar sozinho.
           </h2>
           <p className="mt-6 leading-relaxed text-muted-foreground">
-            A Jornada nasceu do desejo de aproximar pessoas da Palavra, com uma rota clara e
+            O Clube nasceu do desejo de aproximar pessoas da Palavra, com uma rota clara e
             companhia em cada etapa. Não é sobre correr para terminar. É sobre permitir que cada
             leitura encontre espaço na vida.
           </p>
@@ -47,7 +47,7 @@ export function Host() {
             </p>
           </blockquote>
           <p className="mt-6 text-sm font-medium">
-            {siteConfig.host.name || "Equipe Jornada Bíblica 2027"}
+            {siteConfig.host.name || "Equipe Clube da Bíblia 2027"}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">{siteConfig.host.role}</p>
 

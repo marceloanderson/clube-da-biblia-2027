@@ -3,11 +3,14 @@ import { journeyDayFor } from "@/data/readingPlan2027";
 import { computeStats } from "@/lib/progress";
 import type { UserProgress } from "@/types/readingPlan";
 
-const STORAGE_KEY = "jornada-biblica-2027:progress";
+const STORAGE_KEY = "clube-da-biblia-2027:progress";
+const LEGACY_STORAGE_KEY = "jornada-biblica-2027:progress";
 
 function load(): Set<number> {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return new Set();
     const parsed = JSON.parse(raw) as Partial<UserProgress>;
     return new Set((parsed.completed ?? []).filter((n) => Number.isInteger(n) && n >= 1 && n <= 365));
@@ -29,7 +32,7 @@ export function useReadingProgress() {
     setTodayDay(journeyDayFor(d));
     setHydrated(true);
     const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) setCompleted(load());
+      if (e.key === STORAGE_KEY || e.key === LEGACY_STORAGE_KEY) setCompleted(load());
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -38,13 +41,17 @@ export function useReadingProgress() {
   const persist = useCallback((next: Set<number>) => {
     const data: UserProgress = { completed: [...next].sort((a, b) => a - b) };
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    window.dispatchEvent(new CustomEvent("jornada:progress"));
+    window.dispatchEvent(new CustomEvent("clube:progress"));
   }, []);
 
   useEffect(() => {
     const sync = () => setCompleted(load());
+    window.addEventListener("clube:progress", sync);
     window.addEventListener("jornada:progress", sync);
-    return () => window.removeEventListener("jornada:progress", sync);
+    return () => {
+      window.removeEventListener("clube:progress", sync);
+      window.removeEventListener("jornada:progress", sync);
+    };
   }, []);
 
   const toggle = useCallback(

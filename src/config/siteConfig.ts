@@ -2,16 +2,16 @@ import hostPhoto from "@/assets/aboutnathalymoraes.jpg";
 
 // Edite aqui os dados principais do site.
 export const siteConfig = {
-  name: "Jornada Bíblica 2027",
-  tagline: "A Bíblia Toda em Um Ano",
-  url: "https://jornada-biblica-2027.vercel.app",
+  name: "Clube da Bíblia 2027",
+  tagline: "Lendo a Bíblia Juntos em Um Ano",
+  url: "https://clube-da-biblia-2027.vercel.app",
   whatsappGroupUrl: "https://chat.whatsapp.com/F9DU92sxpouDD4LTVO0X0x?s=cl&p=a&iam=2",
   host: {
     name: "Nathaly Moraes",
-    role: "Idealizadora da Jornada Bíblica",
+    role: "Idealizadora do Clube da Bíblia",
     photoUrl: hostPhoto,
     bio: [
-      "A Jornada nasceu do desejo de aproximar pessoas à Palavra, com uma rota clara e companhia em cada etapa.",
+      "O Clube nasceu do desejo de aproximar pessoas da Palavra, com uma rota clara e companhia em cada etapa.",
     ],
     purpose:
       "Que 2027 seja o ano em que milhares de pessoas leiam a Palavra do início ao fim — e nunca mais sejam as mesmas.",
