@@ -15,12 +15,13 @@ const description =
   "365 dias no seu ritmo, com lembrete diário às 5h e grupo gratuito no WhatsApp.";
 
 const baseUrl = siteConfig.url.replace(/\/$/, "");
-const ogImageUrl = baseUrl ? `${baseUrl}/clube-da-biblia-og-image-1.jpg` : shareImageAsset;
+const ogImageUrl = baseUrl ? `${baseUrl}/clube-da-biblia-og.jpg` : shareImageAsset;
 
 export const Route = createFileRoute("/")({
   head: () => ({
     links: [
       ...(baseUrl ? [{ rel: "canonical", href: baseUrl }] : []),
+      { rel: "image_src", href: ogImageUrl },
     ],
     meta: [
       { title },
@@ -36,8 +37,8 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: ogImageUrl },
       { property: "og:image:secure_url", content: ogImageUrl },
       { property: "og:image:type", content: "image/jpeg" },
-      { property: "og:image:width", content: "1254" },
-      { property: "og:image:height", content: "1254" },
+      { property: "og:image:width", content: "1024" },
+      { property: "og:image:height", content: "1024" },
       {
         property: "og:image:alt",
         content: "Clube da Bíblia 2027 — Lendo a Bíblia Juntos em Um Ano — Salmos 119:105",

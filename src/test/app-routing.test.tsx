@@ -43,7 +43,7 @@ describe("App routing", () => {
       | undefined;
     expect(ogImage).toBeDefined();
     expect(ogImage?.content).toBe(
-      "https://clube-da-biblia-2027.vercel.app/clube-da-biblia-og-image-1.jpg",
+      "https://clube-da-biblia-2027.vercel.app/clube-da-biblia-og.jpg",
     );
 
     const ogUrl = meta.find((m) => m && "property" in m && m.property === "og:url") as
@@ -55,18 +55,18 @@ describe("App routing", () => {
     const ogWidth = meta.find((m) => m && "property" in m && m.property === "og:image:width") as
       | { property: string; content: string }
       | undefined;
-    expect(ogWidth?.content).toBe("1254");
+    expect(ogWidth?.content).toBe("1024");
 
     const ogHeight = meta.find((m) => m && "property" in m && m.property === "og:image:height") as
       | { property: string; content: string }
       | undefined;
-    expect(ogHeight?.content).toBe("1254");
+    expect(ogHeight?.content).toBe("1024");
 
     const twitterImage = meta.find((m) => m && "name" in m && m.name === "twitter:image") as
       | { name: string; content: string }
       | undefined;
     expect(twitterImage?.content).toBe(
-      "https://clube-da-biblia-2027.vercel.app/clube-da-biblia-og-image-1.jpg",
+      "https://clube-da-biblia-2027.vercel.app/clube-da-biblia-og.jpg",
     );
   });
 
