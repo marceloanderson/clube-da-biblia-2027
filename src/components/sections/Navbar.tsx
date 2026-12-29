@@ -1,5 +1,5 @@
-import { BookOpen } from "lucide-react";
 import { useEffect, useState } from "react";
+import iconLogoAsset from "@/assets/icon-logo-clube-da-biblia-2027.png";
 import { siteConfig } from "@/config/siteConfig";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
 import { cn } from "@/lib/utils";
@@ -32,10 +32,14 @@ export function Navbar() {
             : "border border-white/12 bg-black/25 text-white backdrop-blur-md",
         )}
       >
-        <a href="#topo" className="flex min-w-0 items-center gap-2">
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-warm text-primary-foreground">
-            <BookOpen className="size-4" />
-          </span>
+        <a href="#topo" className="flex min-w-0 items-center gap-2.5">
+          <img
+            src={iconLogoAsset}
+            alt=""
+            className="h-7 w-auto sm:h-8 shrink-0 object-contain"
+            width={913}
+            height={708}
+          />
           <span className="truncate text-xs sm:text-sm font-semibold">{siteConfig.name}</span>
         </a>
         <ul

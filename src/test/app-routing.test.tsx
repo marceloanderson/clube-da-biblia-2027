@@ -30,6 +30,13 @@ describe("App routing", () => {
         : await IndexRoute.options.head;
 
     const meta = head?.meta ?? [];
+    const links = head?.links ?? [];
+
+    const canonicalLink = links.find((l) => l && "rel" in l && l.rel === "canonical") as
+      | { rel: string; href: string }
+      | undefined;
+    expect(canonicalLink).toBeDefined();
+    expect(canonicalLink?.href).toBe("https://clube-da-biblia-2027.vercel.app");
 
     const ogImage = meta.find((m) => m && "property" in m && m.property === "og:image") as
       | { property: string; content: string }

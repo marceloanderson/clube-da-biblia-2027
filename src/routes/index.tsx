@@ -19,6 +19,9 @@ const ogImageUrl = baseUrl ? `${baseUrl}/clube-da-biblia-og-image-1.jpg` : share
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [
+      ...(baseUrl ? [{ rel: "canonical", href: baseUrl }] : []),
+    ],
     meta: [
       { title },
       { name: "description", content: description },
