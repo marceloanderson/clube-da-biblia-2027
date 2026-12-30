@@ -113,4 +113,24 @@ describe("App routing", () => {
     );
     expect(verification).toBeDefined();
   });
+
+  it("configures JSON-LD structured data with navigation and FAQ for Search Console", async () => {
+    type HeadFn = NonNullable<typeof IndexRoute.options.head>;
+    type HeadContext = Parameters<HeadFn>[0];
+
+    const head =
+      typeof IndexRoute.options.head === "function"
+        ? await IndexRoute.options.head({} as HeadContext)
+        : await IndexRoute.options.head;
+
+    const scripts = head?.scripts ?? [];
+    const ldJson = scripts.find(
+      (s) => s && "type" in s && s.type === "application/ld+json",
+    ) as { type: string; children: string } | undefined;
+
+    expect(ldJson).toBeDefined();
+    expect(ldJson?.children).toContain("SiteNavigationElement");
+    expect(ldJson?.children).toContain("FAQPage");
+    expect(ldJson?.children).toContain("WebSite");
+  });
 });
