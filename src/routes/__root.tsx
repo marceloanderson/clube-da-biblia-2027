@@ -83,6 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "QQbU-YEqJjwzJo2RLBkIh7rd0WuuDf_1R7DZawp_YU0" },
       { title: "Clube da Bíblia 2027 — Lendo a Bíblia Juntos em Um Ano" },
       {
         name: "description",

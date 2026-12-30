@@ -92,4 +92,25 @@ describe("App routing", () => {
     );
     expect(inlineGtm).toBeDefined();
   });
+
+  it("configures Google Search Console verification meta tag", async () => {
+    type HeadFn = NonNullable<typeof RootRoute.options.head>;
+    type HeadContext = Parameters<HeadFn>[0];
+
+    const head =
+      typeof RootRoute.options.head === "function"
+        ? await RootRoute.options.head({} as HeadContext)
+        : await RootRoute.options.head;
+
+    const meta = head?.meta ?? [];
+    const verification = meta.find(
+      (m) =>
+        m &&
+        "name" in m &&
+        m.name === "google-site-verification" &&
+        "content" in m &&
+        m.content === "QQbU-YEqJjwzJo2RLBkIh7rd0WuuDf_1R7DZawp_YU0",
+    );
+    expect(verification).toBeDefined();
+  });
 });

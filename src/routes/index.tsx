@@ -24,6 +24,7 @@ export const Route = createFileRoute("/")({
       { rel: "image_src", href: ogImageUrl },
     ],
     meta: [
+      { name: "google-site-verification", content: "QQbU-YEqJjwzJo2RLBkIh7rd0WuuDf_1R7DZawp_YU0" },
       { title },
       { name: "description", content: description },
 
