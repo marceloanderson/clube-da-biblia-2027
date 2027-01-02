@@ -1,11 +1,13 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 import { siteConfig } from "@/config/siteConfig";
 import { Route as RootRoute } from "@/routes/__root";
 import { Route as IndexRoute } from "@/routes/index";
+import { Hero } from "@/components/sections/Hero";
 
 // Match routes without running loaders or rendering: loaders may need a server or
 // network the test run lacks, and jsdom never loads the stylesheets React waits on.
@@ -138,5 +140,13 @@ describe("App routing", () => {
     expect(ldJson?.children).toContain("SiteNavigationElement");
     expect(ldJson?.children).toContain("FAQPage");
     expect(ldJson?.children).toContain("WebSite");
+  });
+
+  it("renders Hero with 'Leitura bíblica de hoje:' in hero-preview and link to #hoje", () => {
+    const html = renderToStaticMarkup(<Hero />);
+    expect(html).toContain("Leitura bíblica de hoje:");
+    expect(html).toContain('href="#hoje"');
+    expect(html).not.toContain("Hoje no clube");
+    expect(html).not.toContain("Contagem regressiva");
   });
 });

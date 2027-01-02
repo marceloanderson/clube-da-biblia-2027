@@ -3,11 +3,11 @@ import { ArrowDown, ArrowUpRight, BookOpen, Clock3 } from "lucide-react";
 import heroAsset from "@/assets/bible-hero.png";
 import { getAct, getDay } from "@/data/readingPlan2027";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
-import { Countdown } from "@/components/journey/Countdown";
 import { WhatsAppButton } from "@/components/journey/WhatsAppButton";
 import { Button } from "@/components/ui/button";
+
 export function Hero() {
-  const { todayDay, isPreview, hydrated } = useReadingProgress();
+  const { todayDay } = useReadingProgress();
   const day = getDay(todayDay ?? 1);
   const act = getAct(day.act);
   return (
@@ -62,51 +62,36 @@ export function Hero() {
         </motion.div>
         <div className="hero-bottom mt-12">
           <div className="hero-preview">
-            <div className="grid gap-6 md:grid-cols-[1fr_auto_1.15fr] md:items-center">
-              <div>
+            <div className="flex items-center justify-between gap-4 sm:gap-6">
+              <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="size-2 shrink-0 rounded-full bg-primary" />
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">
-                    {!hydrated || isPreview ? "Sua primeira leitura" : "Hoje no clube"}
+                    Leitura bíblica de hoje:
                   </p>
                 </div>
-                <div className="mt-2 flex items-center justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="font-display text-3xl sm:text-4xl">{day.reference}</p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Dia {day.day} de 365 · Fase {act.number}: {act.title} · ~{day.minutes} min
-                    </p>
-                  </div>
-                  <Button
-                    asChild
-                    variant="glass"
-                    size="icon"
-                    className="size-11 shrink-0 rounded-full transition-transform hover:scale-105 hover:border-primary/50 hover:bg-primary/20"
-                  >
-                    <a href="#hoje" aria-label="Abrir leitura do dia">
-                      <ArrowUpRight className="size-5" />
-                    </a>
-                  </Button>
+                <div className="mt-2">
+                  <p className="font-display text-3xl sm:text-4xl">{day.reference}</p>
+                  <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                    Dia {day.day} de 365 · Fase {act.number}: {act.title} · ~{day.minutes} min
+                  </p>
                 </div>
               </div>
 
-              {(!hydrated || isPreview) && (
-                <div aria-hidden="true" className="hidden h-16 w-px bg-border/60 md:block" />
-              )}
-
-              {(!hydrated || isPreview) && (
-                <div className="border-t border-border/60 pt-4 md:border-t-0 md:pt-0">
-                  <div className="mb-2.5 flex items-center justify-between">
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
-                      Contagem regressiva para 2027
-                    </p>
-                    <span className="text-[10px] font-medium text-primary">
-                      Início em 1º de Janeiro
-                    </span>
-                  </div>
-                  <Countdown />
-                </div>
-              )}
+              <Button
+                asChild
+                variant="glass"
+                className="size-11 sm:size-auto sm:h-11 sm:px-5 shrink-0 rounded-full transition-transform hover:scale-105 hover:border-primary/50 hover:bg-primary/20"
+              >
+                <a
+                  href="#hoje"
+                  aria-label="Abrir leitura do dia"
+                  className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-medium"
+                >
+                  <span className="hidden sm:inline">Abrir leitura do dia</span>
+                  <ArrowUpRight className="size-5 sm:size-4" />
+                </a>
+              </Button>
             </div>
           </div>
 
