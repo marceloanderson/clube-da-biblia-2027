@@ -18,6 +18,12 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
+  it("configures valid WhatsApp group URL", () => {
+    expect(siteConfig.whatsappGroupUrl).toBe(
+      "https://chat.whatsapp.com/IIP96M4GE6KEmp2sw2utt1?s=cl&p=a&iam=2",
+    );
+  });
+
   it("configures absolute URLs for Open Graph share image and URL", async () => {
     expect(siteConfig.url).toMatch(/^https:\/\//);
 

@@ -5,7 +5,7 @@ export const siteConfig = {
   name: "Clube da Bíblia 2027",
   tagline: "Lendo a Bíblia Juntos em Um Ano",
   url: "https://clube-da-biblia-2027.vercel.app",
-  whatsappGroupUrl: "https://chat.whatsapp.com/F9DU92sxpouDD4LTVO0X0x?s=cl&p=a&iam=2",
+  whatsappGroupUrl: "https://chat.whatsapp.com/IIP96M4GE6KEmp2sw2utt1?s=cl&p=a&iam=2",
   host: {
     name: "Nathaly Moraes",
     role: "Idealizadora do Clube da Bíblia",
